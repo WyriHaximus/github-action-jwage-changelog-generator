@@ -15,4 +15,4 @@ outputs:
     description: 'The generated changelog'
 runs:
   using: 'docker'
-  image: 'docker://ghcr.io/wyrihaximus/github-action-jwage-changelog-generator:master'
+  image: 'docker://ghcr.io/wyrihaximus/github-action-jwage-changelog-generator:v1.5.0'
