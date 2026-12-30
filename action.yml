@@ -10,6 +10,9 @@ inputs:
   labels:
     description: 'Group by these labels'
     required: false
+outputs:
+  changelog:
+    description: 'The generated changelog'
 runs:
   using: 'docker'
-  image: 'Dockerfile'
+  image: 'docker://ghcr.io/wyrihaximus/github-action-jwage-changelog-generator:master'

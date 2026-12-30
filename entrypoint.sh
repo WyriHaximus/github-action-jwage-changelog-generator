@@ -23,9 +23,8 @@ else
   echo "<?php declare(strict_types=1); return ['changelog-generator' => (new ChangelogGenerator\ChangelogConfig())->setGitHubCredentials(new ChangelogGenerator\GitHubOAuthToken('${GITHUB_TOKEN}'))->setLabels(explode(',', '${INPUT_LABELS}')),];" > /workdir/config.php
 fi
 
-cat /workdir/config.php
-
-changelog=$(/workdir/vendor/bin/changelog-generator generate --config=/workdir/config.php --user="$(echo "${GITHUB_REPOSITORY}" | cut -d "/" -f1)" --repository="${GITHUB_REPOSITORY##*/}" --milestone="${INPUT_MILESTONE}" -vvv)
+# PHP prints notices to stdout by default, which would put them in the changelog output
+changelog=$(php -d display_errors=stderr /workdir/vendor/bin/changelog-generator generate --config=/workdir/config.php --user="$(echo "${GITHUB_REPOSITORY}" | cut -d "/" -f1)" --repository="${GITHUB_REPOSITORY##*/}" --milestone="${INPUT_MILESTONE}" -vvv)
 
 echo "Changelog generated:"
 echo "${changelog}"
