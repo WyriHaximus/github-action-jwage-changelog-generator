@@ -2,6 +2,9 @@
 
 Github Action that wraps [jwage/changelog-generator](https://github.com/jwage/changelog-generator) and generates the changelog for the given milestone.
 
+The action runs from a prebuilt image on `ghcr.io` for `linux/amd64` and `linux/arm64`, so it works on both x86 and
+ARM runners without building an image at the start of every job.
+
 ![Example output showing this action in action](images/output.png)
 
 ## Output
